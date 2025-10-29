@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Hornito - Las Pizzas que Encienden tu Día</title>
+    <!-- Carga de Tailwind CSS para estilos modernos -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Define la animación del fondo dinámico */
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .dynamic-bg {
+            /* Degradado más CLARO con colores cálidos y suaves (crema, coral claro, melocotón) */
+            background: linear-gradient(-45deg, #fffde7, #fff8e1, #ffecb3, #ffe0b2);
+            background-size: 400% 400%;
+            animation: gradient-shift 25s ease infinite; /* Animación más lenta y continua */
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Estilo para asegurar que el contenido se lea bien sobre el fondo */
+        .card-bg {
+            background-color: rgba(255, 255, 255, 0.98); /* Fondo casi opaco para las tarjetas */
+        }
+    </style>
+</head>
+<body class="dynamic-bg">
+
+    <!-- Encabezado Fijo y Llamativo -->
+    <header class="bg-red-700 bg-opacity-95 p-6 shadow-2xl text-white sticky top-0 z-10">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <h1 class="text-4xl font-extrabold tracking-tight">El Hornito 🍕</h1>
+            <nav>
+                <a href="#menu" class="text-white hover:text-yellow-300 transition duration-300 font-semibold text-lg">Nuestro Menú</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Sección Principal del Menú -->
+    <main id="menu" class="py-16 px-4">
+        <div class="max-w-6xl mx-auto">
+            <!-- Título ahora en color oscuro para el fondo claro -->
+            <h2 class="text-center text-5xl font-bold mb-12 text-gray-800 drop-shadow-md">¡Nuestras Especialidades Calientes!</h2>
+            
+            <!-- Grid de Pizzas Responsive -->
+            <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
+
+                <!-- Helper para mostrar los tamaños disponibles -->
+                <script>
+                    const renderSizes = (availableSizes) => {
+                        const allSizes = [
+                            { name: 'Individual', key: 'S', color: 'blue' },
+                            { name: 'Mediana', key: 'M', color: 'red' },
+                            { name: 'Familiar', key: 'L', color: 'yellow' }
+                        ];
+                        
+                        let html = '<div class="flex flex-wrap justify-center my-3">';
+                        allSizes.forEach(size => {
+                            const isAvailable = availableSizes.includes(size.key);
+                            const baseClasses = "inline-flex items-center rounded-full px-3 py-1 text-sm font-bold mr-2 mb-2 transition duration-150";
+                            
+                            if (isAvailable) {
+                                html += `<span class="${baseClasses} bg-${size.color}-600 text-white">${size.name}</span>`;
+                            } else {
+                                html += `<span class="${baseClasses} bg-gray-200 text-gray-400 line-through">${size.name}</span>`;
+                            }
+                        });
+                        html += '</div>';
+                        return html;
+                    };
+                </script>
+
+                <!-- Pizza Card 1: Pepperoni -->
+                <div class="card-bg rounded-xl shadow-2xl overflow-hidden transform hover:scale-[1.02] transition duration-300">
+                    <img src="https://placehold.co/600x400/FF5733/FFFFFF?text=Pepperoni+Clasica" alt="[Image of Pepperoni Pizza]" class="w-full h-56 object-cover border-b-4 border-red-500">
+                    <div class="p-6">
+                        <h3 class="text-3xl font-bold text-red-700 mb-2">Pepperoni Clásico</h3>
+                        <p class="text-gray-600 mb-3 text-center">
+                            La favorita sin rival. Generosas rodajas de **pepperoni** sobre queso mozzarella fundido y nuestra salsa secreta.
+                        </p>
+                        <!-- TAMAÑOS DISPONIBLES: Individual (S), Mediana (M), Familiar (L) -->
+                        <div id="sizes-pepperoni"></div>
+                        <script>document.getElementById('sizes-pepperoni').innerHTML = renderSizes(['S', 'M', 'L']);</script>
+                        
+                        <button class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 rounded-lg shadow-md transition duration-300 mt-4">
+                            ¡Ordenar Ahora!
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pizza Card 2: Margarita -->
+                <div class="card-bg rounded-xl shadow-2xl overflow-hidden transform hover:scale-[1.02] transition duration-300">
+                    <img src="https://placehold.co/600x400/58D683/FFFFFF?text=Margarita+Tradicional" alt="" class="w-full h-56 object-cover border-b-4 border-green-500">
+                    <div class="p-6">
+                        <h3 class="text-3xl font-bold text-green-700 mb-2">Margarita Tradicional</h3>
+                        <p class="text-gray-600 mb-3 text-center">
+                            La sencillez de Italia. Tomate, mozzarella fresca, y hojas de **albahaca** aromática. Un clásico ligero y fresco.
+                        </p>
+                        <!-- TAMAÑOS DISPONIBLES: Individual (S), Mediana (M), Familiar (L) -->
+                        <div id="sizes-margarita"></div>
+                        <script>document.getElementById('sizes-margarita').innerHTML = renderSizes(['S', 'M', 'L']);</script>
+                        
+                        <button class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 rounded-lg shadow-md transition duration-300 mt-4">
+                            ¡Ordenar Ahora!
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pizza Card 3: Cuatro Quesos -->
+                <div class="card-bg rounded-xl shadow-2xl overflow-hidden transform hover:scale-[1.02] transition duration-300">
+                    <img src="https://placehold.co/600x400/FFC300/333333?text=Cuatro+Quesos" alt="" class="w-full h-56 object-cover border-b-4 border-yellow-500">
+                    <div class="p-6">
+                        <h3 class="text-3xl font-bold text-yellow-700 mb-2">Cuatro Quesos Gourmet</h3>
+                        <p class="text-gray-600 mb-3 text-center">
+                            Una sinfonía de sabores cremosos: mozzarella, provolone, parmesano y un toque de **queso azul**. Máximo placer.
+                        </p>
+                        <!-- TAMAÑOS DISPONIBLES: Mediana (M), Familiar (L) -->
+                        <div id="sizes-quesos"></div>
+                        <script>document.getElementById('sizes-quesos').innerHTML = renderSizes(['M', 'L']);</script>
+                        
+                        <button class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 rounded-lg shadow-md transition duration-300 mt-4">
+                            ¡Ordenar Ahora!
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pizza Card 4: Vegetariana -->
+                <div class="card-bg rounded-xl shadow-2xl overflow-hidden transform hover:scale-[1.02] transition duration-300">
+                    <img src="https://placehold.co/600x400/4CAF50/FFFFFF?text=Vegetariana+Fresco" alt="[Image of Vegetarian Pizza]" class="w-full h-56 object-cover border-b-4 border-lime-500">
+                    <div class="p-6">
+                        <h3 class="text-3xl font-bold text-lime-700 mb-2">Jardín Fresco</h3>
+                        <p class="text-gray-600 mb-3 text-center">
+                            Cargada de pimientos, champiñones, cebolla morada, y olivas negras. Una opción saludable y llena de **vitaminas** y sabor.
+                        </p>
+                        <!-- TAMAÑOS DISPONIBLES: Individual (S), Mediana (M) -->
+                        <div id="sizes-vegetariana"></div>
+                        <script>document.getElementById('sizes-vegetariana').innerHTML = renderSizes(['S', 'M']);</script>
+                        
+                        <button class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 rounded-lg shadow-md transition duration-300 mt-4">
+                            ¡Ordenar Ahora!
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pizza Card 5: NUEVA Marinara -->
+                <div class="card-bg rounded-xl shadow-2xl overflow-hidden transform hover:scale-[1.02] transition duration-300">
+                    <img src="https://placehold.co/600x400/1E88E5/FFFFFF?text=Marinara+Clasica" alt="" class="w-full h-56 object-cover border-b-4 border-blue-500">
+                    <div class="p-6">
+                        <h3 class="text-3xl font-bold text-blue-700 mb-2">Marinara (Vegana)</h3>
+                        <p class="text-gray-600 mb-3 text-center">
+                            La esencia napolitana: tomate, ajo, orégano y aceite de oliva. **No lleva queso**, resaltando el sabor de los ingredientes simples.
+                        </p>
+                        <!-- TAMAÑOS DISPONIBLES: Individual (S), Mediana (M) -->
+                        <div id="sizes-marinara"></div>
+                        <script>document.getElementById('sizes-marinara').innerHTML = renderSizes(['S', 'M']);</script>
+                        
+                        <button class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 rounded-lg shadow-md transition duration-300 mt-4">
+                            ¡Ordenar Ahora!
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pizza Card 6: Pollo BBQ -->
+                <div class="card-bg rounded-xl shadow-2xl overflow-hidden transform hover:scale-[1.02] transition duration-300">
+                    <img src="https://placehold.co/600x400/8B4513/FFFFFF?text=Pollo+BBQ+Ahumado" alt="" class="w-full h-56 object-cover border-b-4 border-amber-800">
+                    <div class="p-6">
+                        <h3 class="text-3xl font-bold text-amber-800 mb-2">Pollo BBQ Ahumado</h3>
+                        <p class="text-gray-600 mb-3 text-center">
+                            Trozos tiernos de pollo a la parrilla, salsa BBQ dulce y ahumada, y cebolla caramelizada. Una delicia con sabor a **parrilla**.
+                        </p>
+                        <!-- TAMAÑOS DISPONIBLES: Mediana (M), Familiar (L) -->
+                        <div id="sizes-bbq"></div>
+                        <script>document.getElementById('sizes-bbq').innerHTML = renderSizes(['M', 'L']);</script>
+                        
+                        <button class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 rounded-lg shadow-md transition duration-300 mt-4">
+                            ¡Ordenar Ahora!
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pizza Card 7: NUEVA Champiñones y Trufa -->
+                <div class="card-bg rounded-xl shadow-2xl overflow-hidden transform hover:scale-[1.02] transition duration-300">
+                    <img src="https://placehold.co/600x400/795548/FFFFFF?text=Champiñones+Trufa" alt="" class="w-full h-56 object-cover border-b-4 border-stone-500">
+                    <div class="p-6">
+                        <h3 class="text-3xl font-bold text-stone-700 mb-2">Champiñones y Trufa</h3>
+                        <p class="text-gray-600 mb-3 text-center">
+                            Pizza blanca (sin tomate) con una base de queso ricotta, setas frescas y un delicado toque de **aceite de trufa**. Exquisita.
+                        </p>
+                        <!-- TAMAÑOS DISPONIBLES: Mediana (M), Familiar (L) -->
+                        <div id="sizes-funghi"></div>
+                        <script>document.getElementById('sizes-funghi').innerHTML = renderSizes(['M', 'L']);</script>
+                        
+                        <button class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 rounded-lg shadow-md transition duration-300 mt-4">
+                            ¡Ordenar Ahora!
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pizza Card 8: NUEVA Pesto y Camarones -->
+                <div class="card-bg rounded-xl shadow-2xl overflow-hidden transform hover:scale-[1.02] transition duration-300">
+                    <img src="https://placehold.co/600x400/00BCD4/FFFFFF?text=Pesto+Camarones" alt="" class="w-full h-56 object-cover border-b-4 border-cyan-500">
+                    <div class="p-6">
+                        <h3 class="text-3xl font-bold text-cyan-700 mb-2">Pesto y Camarones</h3>
+                        <p class="text-gray-600 mb-3 text-center">
+                            Base de salsa pesto casera, mozzarella, y suculentos **camarones** sazonados. Una opción de mar y tierra.
+                        </p>
+                        <!-- TAMAÑOS DISPONIBLES: Individual (S), Mediana (M) -->
+                        <div id="sizes-pesto"></div>
+                        <script>document.getElementById('sizes-pesto').innerHTML = renderSizes(['S', 'M']);</script>
+                        
+                        <button class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 rounded-lg shadow-md transition duration-300 mt-4">
+                            ¡Ordenar Ahora!
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pizza Card 9: Súper Carnívora -->
+                <div class="card-bg rounded-xl shadow-2xl overflow-hidden transform hover:scale-[1.02] transition duration-300">
+                    <img src="https://placehold.co/600x400/800000/FFFFFF?text=Super+Carnivora" alt="" class="w-full h-56 object-cover border-b-4 border-red-900">
+                    <div class="p-6">
+                        <h3 class="text-3xl font-bold text-red-900 mb-2">Súper Carnívora</h3>
+                        <p class="text-gray-600 mb-3 text-center">
+                            Para los más hambrientos: pepperoni, salchicha italiana, jamón y tocino. Una bomba de **proteína** y sabor.
+                        </p>
+                        <!-- TAMAÑOS DISPONIBLES: Mediana (M), Familiar (L) -->
+                        <div id="sizes-carnivora"></div>
+                        <script>document.getElementById('sizes-carnivora').innerHTML = renderSizes(['M', 'L']);</script>
+                        
+                        <button class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 rounded-lg shadow-md transition duration-300 mt-4">
+                            ¡Ordenar Ahora!
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Pie de Página -->
+    <footer class="bg-gray-800 bg-opacity-90 text-white text-center py-6 mt-12">
+        <p class="text-lg">&copy; 2024 El Hornito. Calidad y sabor en cada mordida. 🔥</p>
+    </footer>
+
+</body>
+</html>
